@@ -1,0 +1,9 @@
+[package]
+name = "zstd"
+version = "0.14.0"
+edition = "2021"
+publish = false
+description = "The zstd interface that ltk_modpkg uses, in pure Rust (ruzstd) instead of C."
+
+[dependencies]
+ruzstd = "0.8"

@@ -1,0 +1,35 @@
+[package]
+name = "mortskin"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Reads and writes League of Legends skin files for the Mortskin web app."
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+ltk_wad = { version = "0.5", default-features = false, features = ["rust_backend"] }
+ltk_mesh = "0.5"
+ltk_anim = "0.3"
+ltk_texture = "0.6"
+ltk_meta = "0.9"
+ltk_hash = "0.5"
+ltk_modpkg = "0.12"
+ltk_wwise = "0.2.1"
+ww2ogg = "0.1"
+image = { version = "0.25", default-features = false }
+glam = "0.27"
+serde_json = "1"
+xxhash-rust = { version = "0.8", features = ["xxh3"] }
+# rsa (a dependency of ltk_wad) wants a source of random numbers; it is unused in WASM but has to compile.
+getrandom = { version = "0.2", features = ["custom"] }
+
+[patch.crates-io]
+zstd = { path = "zstd-shim" }
+
+[profile.release]
+opt-level = 3
+lto = true
+panic = "abort"
+strip = true

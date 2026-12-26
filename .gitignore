@@ -1,0 +1,3 @@
+# Downloaded test mods contain files that belong to Riot and to mod authors, so they stay out of the repository.
+mod-tests/
+wasm/target/

@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self' blob: data:">
+  <title>Mortskin</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23d8ab4e'/%3E%3Cpath d='M16 5.5 25 9v7.2c0 5-3.7 8.6-9 10.800-5.300-2.200-9-5.800-9-10.800V9z' fill='%231b1508'/%3E%3Cpath d='m16 9.500 5 6.500-5 6.500-5-6.500z' fill='%23d8ab4e'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <svg hidden>
+    <symbol id="i-add" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></symbol>
+    <symbol id="i-file" viewBox="0 0 16 16"><path d="M9 2H4v12h8V5zM9 2v3h3"/></symbol>
+    <symbol id="i-close" viewBox="0 0 16 16"><path d="m4 4 8 8M12 4l-8 8"/></symbol>
+    <symbol id="i-save" viewBox="0 0 16 16"><path d="M4 2.5h8v11l-4-3-4 3z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 16 16"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 16 16"><path d="M8 10.5V2.5M4.5 6 8 2.5 11.5 6M3 13.5h10"/></symbol>
+    <symbol id="i-delete" viewBox="0 0 16 16"><path d="M3 4.5h10M6.5 4.5v-2h3v2M4.5 4.5l.5 9h6l.5-9M7 7v4M9 7v4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 16 16"><path d="M8 1.8 13 3.6v4c0 3.2-2.1 5.4-5 6.6-2.9-1.2-5-3.4-5-6.6v-4zM5.8 7.8l1.6 1.6 2.9-3"/></symbol>
+    <symbol id="i-play" viewBox="0 0 16 16"><path d="M5 3v10l8-5z" class="solid"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 16 16"><path d="M4.5 3h2.3v10H4.5zM9.2 3h2.3v10H9.2z" class="solid"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 16 16"><path d="M4 4h8v8H4z" class="solid"/></symbol>
+    <symbol id="i-center" viewBox="0 0 16 16"><path d="M2.5 5.5v-3h3M10.5 2.5h3v3M13.5 10.5v3h-3M5.5 13.5h-3v-3"/><circle cx="8" cy="8" r="1.6"/></symbol>
+    <symbol id="i-compare" viewBox="0 0 16 16"><path d="M2.5 3h11v10h-11zM8 3v10"/></symbol>
+    <symbol id="i-light" viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.6"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1"/></symbol>
+    <symbol id="i-image" viewBox="0 0 16 16"><path d="M2.5 4.5h2.6L6.2 3h3.6l1.1 1.5h2.6v8.5h-11z"/><circle cx="8" cy="8.5" r="2.3"/></symbol>
+    <symbol id="i-brush" viewBox="0 0 16 16"><path d="M13.5 2.5 7.5 8.6l1.9 1.9 5-6zM7 9.3c-1.6-.2-2.7.7-2.9 2.1-.1.9-.7 1.6-1.6 1.8 2.4 1 5.9.5 6-2.3"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 16 16"><path d="M5.5 3 2.8 5.8l2.7 2.7M3 5.8h6.2a3.6 3.6 0 0 1 0 7.2H6"/></symbol>
+    <symbol id="i-redo" viewBox="0 0 16 16"><path d="m10.5 3 2.7 2.8-2.7 2.7M13 5.8H6.800a3.600 3.600 0 0 0 0 7.200H10"/></symbol>
+    <symbol id="i-language" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.700"/><path d="M2.300 8h11.400M8 2.300c3.600 3.200 3.600 8.200 0 11.400M8 2.300c-3.600 3.200-3.600 8.200 0 11.400"/></symbol>
+  </svg>
+
+  <header id="topbar">
+    <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#d8ab4e"/><path d="M16 5.5 25 9v7.2c0 5-3.7 8.6-9 10.8-5.3-2.2-9-5.8-9-10.8V9z" fill="#1b1508"/><path d="m16 9.500 5 6.500-5 6.500-5-6.500z" fill="#d8ab4e"/></svg><h1 data-i18n="app.name"></h1></div>
+    <div id="open-skin" hidden>
+      <strong id="open-name"></strong>
+      <span id="open-detail"></span>
+      <span id="open-unsaved" class="pill" data-i18n="top.unsaved" hidden></span>
+    </div>
+    <div id="skin-actions" hidden>
+      <button id="close-skin" class="quiet" data-i18n-title="top.closeHint"><svg class="icon"><use href="#i-close"/></svg><span data-i18n="common.close"></span></button>
+      <button id="save-skin" data-i18n-title="top.saveHint"><svg class="icon"><use href="#i-save"/></svg><span data-i18n="top.save"></span></button>
+      <button id="export" class="primary"><svg class="icon"><use href="#i-download"/></svg><span data-i18n="top.export"></span></button>
+    </div>
+    <label id="language-box" data-i18n-title="app.language"><svg class="icon"><use href="#i-language"/></svg><select id="language" data-i18n-label="app.language"></select></label>
+  </header>
+
+  <aside id="choose" class="side" data-i18n-label="nav.label">
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tab-library" aria-controls="library" aria-selected="true" data-i18n="nav.library"></button>
+      <button role="tab" id="tab-game" aria-controls="game" aria-selected="false" data-i18n="nav.game"></button>
+    </div>
+
+    <section id="library" role="tabpanel" aria-labelledby="tab-library">
+      <label class="button wide"><svg class="icon"><use href="#i-add"/></svg><span data-i18n="library.add"></span><input id="add-mod" type="file" accept=".fantome,.modpkg,.zip" multiple></label>
+      <div class="filters">
+        <input id="search" type="search" data-i18n-placeholder="library.search" data-i18n-label="library.searchLabel">
+        <select id="champion-filter" data-i18n-label="library.filter"></select>
+      </div>
+      <ul id="library-list" class="list"></ul>
+      <p id="library-empty" class="hint"></p>
+    </section>
+
+    <section id="game" role="tabpanel" aria-labelledby="tab-game" hidden>
+      <label class="button wide"><svg class="icon"><use href="#i-file"/></svg><span data-i18n="common.chooseWad"></span><input id="open-wad" type="file" accept=".client,.wad"></label>
+      <p id="game-hint" class="hint"></p>
+    </section>
+
+    <section id="skins" hidden>
+      <h2 id="skins-title"></h2>
+      <select id="mod-champion" data-i18n-label="skins.champion" hidden></select>
+      <ul id="skin-list" class="list"></ul>
+    </section>
+  </aside>
+
+  <main>
+    <div id="view"></div>
+    <div id="versus-view" hidden></div>
+    <div id="versus-bar" hidden>
+      <select id="versus-source" data-i18n-label="compare.label"></select>
+      <p id="versus-note" class="hint"></p>
+    </div>
+    <p id="versus-new" data-i18n="common.new" hidden></p>
+    <div id="versus-missing" class="notice" role="alert" hidden>
+      <p id="versus-text"></p>
+      <label id="versus-wad-button" class="button primary"><span data-i18n="common.chooseWad"></span><input id="versus-wad" type="file" accept=".client,.wad"></label>
+    </div>
+    <div id="paint-area" hidden>
+      <canvas id="paint-canvas" role="img" data-i18n-label="editor.canvas"></canvas>
+      <div id="paint-ring"></div>
+    </div>
+    <div id="placeholder">
+      <h2 data-i18n="stage.emptyTitle"></h2>
+      <p data-i18n="stage.empty"></p>
+    </div>
+    <div id="need-model" class="notice" role="alert" hidden>
+      <h2 data-i18n="stage.noModelTitle"></h2>
+      <p id="need-model-text"></p>
+      <label class="button primary"><span data-i18n="common.chooseWad"></span><input id="base-wad" type="file" accept=".client,.wad"></label>
+    </div>
+    <div id="toolbar" role="toolbar" hidden>
+      <select id="clips" data-i18n-label="toolbar.animation" data-i18n-title="toolbar.animation"></select>
+      <button id="play" class="square"><svg class="icon"><use href="#i-pause"/></svg></button>
+      <button id="stop" class="square" data-i18n-title="toolbar.stop" data-i18n-label="toolbar.stop"><svg class="icon"><use href="#i-stop"/></svg></button>
+      <select id="speed" data-i18n-label="toolbar.speed" data-i18n-title="toolbar.speed"></select>
+      <span class="divider"></span>
+      <button id="reframe"><svg class="icon"><use href="#i-center"/></svg><span data-i18n="toolbar.center"></span></button>
+      <button id="compare" aria-pressed="false"><svg class="icon"><use href="#i-compare"/></svg><span data-i18n="toolbar.compare"></span></button>
+      <button id="light-toggle" aria-expanded="false" aria-controls="light"><svg class="icon"><use href="#i-light"/></svg><span data-i18n="toolbar.light"></span></button>
+      <button id="screenshot" data-i18n-title="toolbar.screenshotHint"><svg class="icon"><use href="#i-image"/></svg><span data-i18n="toolbar.screenshot"></span></button>
+    </div>
+    <form id="light" class="sliders" data-i18n-label="light.label" hidden>
+      <label class="check-line"><input id="light-shaded" type="checkbox"><span data-i18n="light.shaded"></span></label>
+      <label><span data-i18n="light.brightness"></span> <output id="light-brightness-text"></output><input id="light-brightness" type="range" min="20" max="250" step="5"></label>
+      <label><span data-i18n="light.angle"></span> <output id="light-angle-text"></output><input id="light-angle" type="range" min="-180" max="180" step="5"></label>
+      <button type="reset" data-i18n="common.reset"></button>
+    </form>
+    <p id="status" role="status"></p>
+  </main>
+
+  <aside id="details" class="side" data-i18n-label="inspector.label" hidden>
+    <div class="tabs" role="tablist" id="detail-tabs">
+      <button role="tab" id="tab-textures" aria-controls="textures" aria-selected="true" data-i18n="inspector.textures"></button>
+      <button role="tab" id="tab-effects" aria-controls="effects" aria-selected="false" data-i18n="inspector.effects"></button>
+      <button role="tab" id="tab-sounds" aria-controls="sounds" aria-selected="false" data-i18n="inspector.sounds"></button>
+      <button role="tab" id="tab-package" aria-controls="package" aria-selected="false" data-i18n="inspector.package"></button>
+    </div>
+    <div id="warning-box" class="callout" hidden>
+      <p id="warning"></p>
+      <label id="complete" class="button"><span data-i18n="inspector.complete"></span><input id="complete-wad" type="file" accept=".client,.wad"></label>
+    </div>
+
+    <div id="textures" class="panel" role="tabpanel" aria-labelledby="tab-textures">
+      <section id="textures-section">
+        <h2 data-i18n="materials.title"></h2>
+        <p class="hint" data-i18n="materials.hint"></p>
+        <ul id="materials" class="list"></ul>
+        <div id="material" hidden>
+          <canvas id="material-image" role="img" data-i18n-label="materials.selected"></canvas>
+          <p id="material-note" class="hint"></p>
+          <div class="row">
+            <label id="material-load" class="button"><svg class="icon"><use href="#i-upload"/></svg><span data-i18n="materials.load"></span><input id="material-file" type="file" accept=".png,.jpg,.jpeg,.webp,.tex,.dds"></label>
+            <button type="button" id="material-edit"><svg class="icon"><use href="#i-brush"/></svg><span data-i18n="materials.edit"></span></button>
+          </div>
+          <div class="row">
+            <button type="button" id="material-save" class="quiet" data-i18n="materials.save"></button>
+            <button type="button" id="material-reset" class="quiet" data-i18n="materials.reset"></button>
+          </div>
+        </div>
+      </section>
+      <section id="parts-section">
+        <h2 data-i18n="materials.parts"></h2>
+        <ul id="parts" class="parts"></ul>
+      </section>
+    </div>
+
+    <div id="effects" class="panel" role="tabpanel" aria-labelledby="tab-effects" hidden>
+      <section id="effects-section">
+        <h2 data-i18n="effects.title"></h2>
+        <p class="hint" data-i18n="effects.hint"></p>
+        <input id="effects-search" type="search" data-i18n-placeholder="effects.search" data-i18n-label="effects.search">
+        <button type="button" id="effects-reset" data-i18n="effects.resetAll" hidden></button>
+        <ul id="effect-list" class="list"></ul>
+        <p id="effects-empty" class="hint"></p>
+        <div id="effect" class="sliders" hidden>
+          <div class="row">
+            <button type="button" id="effect-replay"><svg class="icon"><use href="#i-play"/></svg><span data-i18n="effects.replay"></span></button>
+            <label class="check-line"><input id="effect-model" type="checkbox" checked><span data-i18n="effects.model"></span></label>
+          </div>
+          <label><span data-i18n="editor.hue"></span> <output id="effect-hue-text"></output><input id="effect-hue" class="hue" type="range" min="-180" max="180"></label>
+          <label><span data-i18n="editor.saturation"></span> <output id="effect-saturation-text"></output><input id="effect-saturation" type="range" min="-100" max="100"></label>
+          <label><span data-i18n="editor.brightness"></span> <output id="effect-brightness-text"></output><input id="effect-brightness" type="range" min="-100" max="100"></label>
+          <button type="button" id="effect-all" data-i18n="effects.applyAll"></button>
+          <h3 data-i18n="effects.textures"></h3>
+          <ul id="effect-textures"></ul>
+          <p id="effect-note" class="hint"></p>
+          <button type="button" id="effect-reset" class="quiet" data-i18n="effects.reset" hidden></button>
+        </div>
+      </section>
+    </div>
+
+    <div id="sounds" class="panel" role="tabpanel" aria-labelledby="tab-sounds" hidden>
+      <section>
+        <h2 data-i18n="sounds.title"></h2>
+        <p class="hint" data-i18n="sounds.hint"></p>
+        <div class="search-line">
+          <input id="sounds-search" type="search" data-i18n-placeholder="sounds.search" data-i18n-label="sounds.search">
+          <button type="button" id="sounds-stop" class="square" data-i18n-title="sounds.stop" data-i18n-label="sounds.stop"><svg class="icon"><use href="#i-stop"/></svg></button>
+        </div>
+        <p id="sounds-empty" class="hint"></p>
+      </section>
+      <div id="voice" class="callout" hidden>
+        <p id="voice-text"></p>
+        <label class="button"><span data-i18n="sounds.chooseVoice"></span><input id="voice-wad" type="file" accept=".client,.wad"></label>
+      </div>
+      <div id="sound-units"></div>
+    </div>
+
+    <form id="package" class="panel" role="tabpanel" aria-labelledby="tab-package" novalidate hidden>
+      <img id="cover" data-i18n-alt="pack.cover" hidden>
+      <div class="row">
+        <label class="button"><span data-i18n="pack.chooseCover"></span><input id="cover-file" type="file" accept="image/*"></label>
+        <button type="button" id="cover-capture" data-i18n="pack.capture"></button>
+      </div>
+      <label class="field"><span data-i18n="pack.name"></span><input name="Name" maxlength="200"></label>
+      <label class="field"><span data-i18n="pack.author"></span><input name="Author" maxlength="200"></label>
+      <label class="field"><span data-i18n="pack.version"></span><input name="Version" maxlength="50"></label>
+      <label class="field"><span data-i18n="pack.description"></span><textarea name="Description" rows="4" maxlength="5000"></textarea></label>
+      <p id="layers" class="hint" hidden></p>
+      <p class="hint" id="export-hint"></p>
+    </form>
+  </aside>
+
+  <aside id="editor" class="side" data-i18n-label="editor.label" hidden>
+    <section>
+      <h2 id="editor-name"></h2>
+      <p class="hint" id="editor-size"></p>
+      <div class="row">
+        <button type="button" id="paint-undo" title="Ctrl+Z"><svg class="icon"><use href="#i-undo"/></svg><span data-i18n="common.undo"></span></button>
+        <button type="button" id="paint-redo" title="Ctrl+Y"><svg class="icon"><use href="#i-redo"/></svg><span data-i18n="common.redo"></span></button>
+      </div>
+    </section>
+    <section class="sliders">
+      <h2 data-i18n="editor.color"></h2>
+      <label><span data-i18n="editor.hue"></span> <output id="level-hue-text"></output><input id="level-hue" class="hue" type="range" min="-180" max="180"></label>
+      <label><span data-i18n="editor.saturation"></span> <output id="level-saturation-text"></output><input id="level-saturation" type="range" min="-100" max="100"></label>
+      <label><span data-i18n="editor.brightness"></span> <output id="level-brightness-text"></output><input id="level-brightness" type="range" min="-100" max="100"></label>
+      <button type="button" id="levels-reset" class="quiet" data-i18n="editor.resetColor"></button>
+      <p class="hint" data-i18n="editor.colorHint"></p>
+    </section>
+    <section class="sliders">
+      <h2 data-i18n="editor.brush"></h2>
+      <label class="check-line"><span data-i18n="editor.brushColor"></span> <input id="brush-color" type="color" value="#d02040"></label>
+      <label><span data-i18n="editor.size"></span> <output id="brush-size-text"></output><input id="brush-size" type="range" min="1" max="128"></label>
+      <label><span data-i18n="editor.softness"></span> <output id="brush-softness-text"></output><input id="brush-softness" type="range" min="0" max="100" value="30"></label>
+      <label><span data-i18n="editor.opacity"></span> <output id="brush-opacity-text"></output><input id="brush-opacity" type="range" min="5" max="100" value="100"></label>
+      <p class="hint" data-i18n="editor.hint"></p>
+      <button type="button" id="paint-fit" class="quiet" data-i18n="editor.fit"></button>
+    </section>
+    <div class="row footer">
+      <button type="button" id="paint-cancel" data-i18n="common.cancel"></button>
+      <button type="button" id="paint-apply" class="primary" data-i18n="common.apply"></button>
+    </div>
+  </aside>
+
+  <dialog id="repair" data-i18n-label="check.label">
+    <header>
+      <h2 id="repair-title"></h2>
+      <button type="button" id="repair-close" class="quiet"><svg class="icon"><use href="#i-close"/></svg><span data-i18n="common.close"></span></button>
+    </header>
+    <p id="repair-status" role="status"></p>
+    <p id="repair-unsaved" class="callout" data-i18n="check.unsaved" hidden></p>
+
+    <section id="repair-wad-step">
+      <p id="repair-wad-text"></p>
+      <label class="button primary"><span data-i18n="check.chooseButton"></span><input id="repair-wad" type="file" accept=".client,.wad"></label>
+    </section>
+    <section id="repair-issues" hidden>
+      <p id="repair-summary"></p>
+      <ul id="repair-list"></ul>
+      <details id="repair-notes-box"><summary data-i18n="check.notes"></summary><ul id="repair-notes"></ul></details>
+      <button type="button" id="repair-review" class="primary" data-i18n="check.repair"></button>
+    </section>
+    <section id="repair-plan" hidden>
+      <p data-i18n="check.planHint"></p>
+      <ul id="repair-plan-list"></ul>
+      <div class="row">
+        <button type="button" id="repair-back" data-i18n="common.back"></button>
+        <button type="button" id="repair-apply" class="primary" data-i18n="check.confirm"></button>
+      </div>
+    </section>
+    <section id="repair-result" hidden>
+      <p><strong id="repair-file"></strong> <span id="repair-verdict"></span></p>
+      <div class="row">
+        <button type="button" id="repair-download" class="primary" data-i18n="check.download"></button>
+        <button type="button" id="repair-add" data-i18n="check.add"></button>
+      </div>
+      <div class="row">
+        <select id="compare-skin" data-i18n-label="check.skin"></select>
+        <select id="compare-clip" data-i18n-label="check.clip"></select>
+      </div>
+      <div class="compare">
+        <figure><figcaption data-i18n="check.old"></figcaption><div id="compare-old"></div><p id="compare-old-text" class="hint"></p></figure>
+        <figure><figcaption data-i18n="check.fresh"></figcaption><div id="compare-new"></div><p id="compare-new-text" class="hint"></p></figure>
+      </div>
+      <p id="repair-note" class="hint"></p>
+      <h2 id="repair-remaining-title"></h2>
+      <ul id="repair-remaining"></ul>
+    </section>
+  </dialog>
+</body>
+</html>
