@@ -137,6 +137,11 @@ Tests: set `SKIN_TEST_WADS` to a folder with WAD copies and `SKIN_TEST_MODS` to 
 
 To add a language, copy `web/locales/en.js`, translate it and register it in `web/i18n.js`. The design is described in [PLAN.md](PLAN.md) (Turkish).
 
+## License
+
+Free for everyone to use and to share unmodified. Changing the code or publishing modified versions is not allowed without permission.
+Skins you make with Mortskin are yours. See [LICENSE](LICENSE).
+
 ## Third-party software
 
 LeagueToolkit crates (Apache-2.0), ww2ogg (BSD-3-Clause), Three.js (MIT), fflate (MIT). The licence texts are in `web/vendor`.

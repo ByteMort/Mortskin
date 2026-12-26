@@ -121,3 +121,8 @@ Ardından iki hâli yan yana karşılaştırabilirsin.
 - Denetim tek bir şampiyon WAD'ına bakar; başka WAD'lardaki dosyaları doğrulayamaz.
 
 Derleme, testler ve üçüncü taraf lisansları için [README.md](README.md#development) dosyasına bak.
+
+## Lisans
+
+Herkes ücretsiz kullanabilir ve değiştirmeden paylaşabilir. İzinsiz kodu değiştirmek veya değiştirilmiş sürüm yayımlamak yasaktır.
+Mortskin ile yaptığın skinler sana aittir. Ayrıntılar: [LICENSE](LICENSE) (İngilizce).

@@ -1,0 +1,27 @@
+Mortskin License
+
+Copyright (c) 2026 Mortwain (ByteMort). All rights reserved.
+
+1. Use. Anyone may download, run and use Mortskin free of charge.
+
+2. Your work. Skins and mods that you make with Mortskin are not covered by
+   this license. Mortwain claims no rights to them.
+
+3. Sharing. You may share complete, unmodified copies of Mortskin, as long as
+   this license and all third-party license files stay included.
+
+4. No changes. Without prior written permission from the copyright holder you
+   may not modify, adapt or translate Mortskin or create derivative works from
+   it, publish or distribute modified versions, use parts of its code in other
+   projects, or present it as your own work.
+
+5. Third-party software. The software in web/vendor, and the third-party
+   libraries compiled into web/mortskin.wasm, remain under their own licenses.
+   This license does not limit the rights those licenses give you.
+
+6. Rights that applicable law or the GitHub Terms of Service give you, and that
+   cannot be excluded here, are not affected.
+
+7. No warranty. MORTSKIN IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+   EXPRESS OR IMPLIED. TO THE EXTENT PERMITTED BY LAW, THE COPYRIGHT HOLDER IS
+   NOT LIABLE FOR ANY CLAIM OR DAMAGE ARISING FROM ITS USE.
